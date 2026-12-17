@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="430" viewBox="0 0 900 430" font-family="Helvetica, Arial, sans-serif">
+  <!-- Diagrama de blocos do firmware: da rede até os pixels da tela -->
+  <defs>
+    <marker id="seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#555"/>
+    </marker>
+  </defs>
+  <rect width="900" height="430" fill="#ffffff"/>
+  <text x="450" y="32" text-anchor="middle" font-size="22" font-weight="bold" fill="#222">Flip Clock ESP32-S3 — arquitetura do firmware</text>
+
+  <!-- Linha 1: rede e hora -->
+  <g font-size="14" text-anchor="middle">
+    <rect x="30" y="70" width="160" height="70" rx="10" fill="#e3f2fd" stroke="#1e88e5" stroke-width="2"/>
+    <text x="110" y="100" font-weight="bold" fill="#0d47a1">Wi-Fi (STA)</text>
+    <text x="110" y="120" fill="#333">reconexão a cada 10 s</text>
+
+    <rect x="250" y="70" width="170" height="70" rx="10" fill="#e3f2fd" stroke="#1e88e5" stroke-width="2"/>
+    <text x="335" y="100" font-weight="bold" fill="#0d47a1">SNTP (configTzTime)</text>
+    <text x="335" y="120" fill="#333">NTP.br · pool · Google</text>
+
+    <rect x="480" y="70" width="170" height="70" rx="10" fill="#e3f2fd" stroke="#1e88e5" stroke-width="2"/>
+    <text x="565" y="100" font-weight="bold" fill="#0d47a1">Relógio do sistema</text>
+    <text x="565" y="120" fill="#333">TZ POSIX "&lt;-03&gt;3"</text>
+
+    <rect x="710" y="70" width="160" height="70" rx="10" fill="#fff8e1" stroke="#ffb000" stroke-width="2"/>
+    <text x="790" y="100" font-weight="bold" fill="#8a5a00">localtime_r()</text>
+    <text x="790" y="120" fill="#333">hora, minuto, data</text>
+  </g>
+  <g stroke="#555" stroke-width="2" fill="none" marker-end="url(#seta)">
+    <path d="M190 105 H 246"/><path d="M420 105 H 476"/><path d="M650 105 H 706"/>
+    <path d="M790 140 V 186"/>
+  </g>
+
+  <!-- Linha 2: timers LVGL -->
+  <g font-size="14" text-anchor="middle">
+    <rect x="640" y="190" width="230" height="80" rx="10" fill="#fff8e1" stroke="#ffb000" stroke-width="2"/>
+    <text x="755" y="218" font-weight="bold" fill="#8a5a00">clock_timer_cb (100 ms)</text>
+    <text x="755" y="238" fill="#333">compara HH:MM com a tela</text>
+    <text x="755" y="256" fill="#333">pisca ":" · barra · data · brilho</text>
+
+    <rect x="330" y="190" width="250" height="80" rx="10" fill="#f3e5f5" stroke="#8e24aa" stroke-width="2"/>
+    <text x="455" y="218" font-weight="bold" fill="#4a148c">card_flip_start()</text>
+    <text x="455" y="238" fill="#333">só os dígitos que mudaram,</text>
+    <text x="455" y="256" fill="#333">em cascata (90 ms entre eles)</text>
+
+    <rect x="30" y="190" width="240" height="80" rx="10" fill="#f3e5f5" stroke="#8e24aa" stroke-width="2"/>
+    <text x="150" y="218" font-weight="bold" fill="#4a148c">lv_anim (600 ms)</text>
+    <text x="150" y="238" fill="#333">fase 1: plaqueta de cima dobra</text>
+    <text x="150" y="256" fill="#333">fase 2: plaqueta de baixo desce</text>
+  </g>
+  <g stroke="#555" stroke-width="2" fill="none" marker-end="url(#seta)">
+    <path d="M640 230 H 584"/><path d="M330 230 H 274"/><path d="M150 270 V 316"/>
+  </g>
+
+  <!-- Linha 3: desenho -->
+  <g font-size="14" text-anchor="middle">
+    <rect x="30" y="320" width="240" height="70" rx="10" fill="#e8f5e9" stroke="#43a047" stroke-width="2"/>
+    <text x="150" y="350" font-weight="bold" fill="#1b5e20">LVGL 8.3.11</text>
+    <text x="150" y="370" fill="#333">desenha no buffer de 30 linhas</text>
+
+    <rect x="330" y="320" width="250" height="70" rx="10" fill="#e8f5e9" stroke="#43a047" stroke-width="2"/>
+    <text x="455" y="350" font-weight="bold" fill="#1b5e20">disp_flush_cb + LovyanGFX</text>
+    <text x="455" y="370" fill="#333">SPI2 40 MHz com DMA</text>
+
+    <rect x="640" y="320" width="230" height="70" rx="10" fill="#263238" stroke="#000" stroke-width="2"/>
+    <text x="755" y="350" font-weight="bold" fill="#fff">Tela ST7789 240×135</text>
+    <text x="755" y="370" fill="#cfd8dc">luz de fundo PWM (GPIO8)</text>
+  </g>
+  <g stroke="#555" stroke-width="2" fill="none" marker-end="url(#seta)">
+    <path d="M270 355 H 326"/><path d="M580 355 H 636"/>
+  </g>
+</svg>
