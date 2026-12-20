@@ -162,6 +162,7 @@ No fim, as duas metades fixas passam a mostrar o dígito novo e as plaquetas sã
 ```
 flip-clock/
 ├── flip-clock.ino      Aplicação: Wi-Fi, NTP, interface e animação
+├── secrets.example.h   Modelo do secrets.h (rede e senha do Wi-Fi)
 ├── LGFX_ST7789.hpp     Tela ST7789 e pinos (LovyanGFX)
 ├── lv_conf.h           Configuração da LVGL 8.3.11
 ├── font_flip_66.c      Fonte dos dígitos (Inter Bold 66 px, só 0-9)
@@ -186,7 +187,7 @@ flip-clock/
    ```
    A LVGL procura esse arquivo fora da pasta dela; a cópia na pasta do sketch sozinha não basta.
 4. **Abra** `flip-clock.ino` (a pasta precisa se chamar `flip-clock`, como o repositório).
-5. **Wi-Fi e fuso**: preencha `WIFI_SSID`, `WIFI_PASS` e, se quiser, `TIMEZONE` no topo do `.ino`.
+5. **Wi-Fi e fuso**: copie `secrets.example.h` para `secrets.h`, na mesma pasta, e preencha `WIFI_SSID` e `WIFI_PASS` na cópia. O `secrets.h` está no `.gitignore`, então a senha não vai para o repositório. Se quiser, ajuste também `TIMEZONE` no topo do `.ino`.
 6. **Placa** (menu *Ferramentas*):
 
    | Opção | Valor |
@@ -201,7 +202,7 @@ flip-clock/
 
 ## Configuração
 
-Tudo fica no bloco **1) CONFIGURAÇÃO DO USUÁRIO** do `flip-clock.ino`:
+O Wi-Fi fica no `secrets.h`; o resto, no bloco **1) CONFIGURAÇÃO DO USUÁRIO** do `flip-clock.ino`:
 
 | Constante | Padrão | Descrição |
 | --- | --- | --- |

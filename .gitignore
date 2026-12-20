@@ -2,3 +2,6 @@
 build/
 *.bin
 .vscode/
+
+# Credenciais de Wi-Fi (modelo em secrets.example.h)
+secrets.h

@@ -39,6 +39,7 @@
  *
  * Arquivos do projeto (todos na mesma pasta do sketch)
  *   flip-clock.ino    -> este arquivo (aplicação)
+ *   secrets.example.h -> modelo do secrets.h (Wi-Fi; copie e preencha)
  *   LGFX_ST7789.hpp   -> configuração da tela e dos pinos
  *   lv_conf.h         -> configuração da LVGL (copie também para libraries/)
  *   font_flip_66.c    -> fonte dos dígitos grandes (Inter Bold, 66 px)
@@ -63,9 +64,12 @@
  * 1) CONFIGURAÇÃO DO USUÁRIO
  *==========================================================================*/
 
-/* Rede Wi-Fi (somente 2,4 GHz; o ESP32-S3 não usa 5 GHz). */
-static const char *WIFI_SSID = "NOME_DA_REDE";
-static const char *WIFI_PASS = "SENHA_DA_REDE";
+/* Rede Wi-Fi: WIFI_SSID e WIFI_PASS ficam no secrets.h, fora do Git. */
+#if __has_include("secrets.h")
+#include "secrets.h"
+#else
+#error "Falta o secrets.h: copie secrets.example.h para secrets.h e preencha a rede Wi-Fi."
+#endif
 
 /* Fuso horário no formato POSIX. O sinal é invertido em relação ao UTC:
  * "<-03>3" significa UTC-3 sem horário de verão.
