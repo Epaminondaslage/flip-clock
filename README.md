@@ -1,5 +1,27 @@
 # Flip Clock ESP32-S3
 
+<p align="center">
+  <img src="https://img.shields.io/badge/C%2B%2B-Arduino-00599C?logo=cplusplus&logoColor=white" alt="C++ / Arduino">
+  <img src="https://img.shields.io/badge/IDE-Arduino-00878F?logo=arduino&logoColor=white" alt="Arduino IDE">
+  <img src="https://img.shields.io/badge/MCU-ESP32--S3%20Supermini-E7352C?logo=espressif&logoColor=white" alt="ESP32-S3 Supermini">
+  <img src="https://img.shields.io/badge/Tela-ST7789%201%2C14%22%20135%C3%97240-555555" alt="Tela ST7789 1,14 polegada 135x240">
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/LVGL-8.3.11-343839" alt="LVGL 8.3.11">
+  <img src="https://img.shields.io/badge/LovyanGFX-SPI%2040%20MHz%20%2B%20DMA-0F7DC2" alt="LovyanGFX">
+  <img src="https://img.shields.io/badge/Wi--Fi-2%2C4%20GHz-1E88E5?logo=wifi&logoColor=white" alt="Wi-Fi 2,4 GHz">
+  <img src="https://img.shields.io/badge/Hora-NTP%20%2B%20fuso%20POSIX-2E7D32" alt="Hora por NTP com fuso POSIX">
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/licen%C3%A7a-MIT-yellow" alt="Licença MIT">
+  <img src="https://img.shields.io/badge/docs-portugu%C3%AAs-009C3B" alt="Documentação em português">
+  <img src="https://img.shields.io/badge/status-falta%20teste%20na%20placa-orange" alt="Status: falta teste na placa">
+  <img src="https://img.shields.io/github/last-commit/Epaminondaslage/flip-clock" alt="Último commit">
+  <img src="https://img.shields.io/github/repo-size/Epaminondaslage/flip-clock" alt="Tamanho do repositório">
+</p>
+
 Relógio de mesa com dígitos que viram como as plaquetas de um relógio flip mecânico. Roda num **ESP32-S3 Supermini** com tela IPS de **1,14" (135 × 240, ST7789)**, busca a hora na internet por **NTP** e anima cada troca de dígito com a **LVGL 8.3.11**, desenhando na tela pela **LovyanGFX**.
 
 <p align="center">
