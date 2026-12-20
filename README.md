@@ -75,13 +75,37 @@ Relógio de mesa com dígitos que viram como as plaquetas de um relógio flip me
 
 ## Hardware
 
-| Item | Detalhe |
+### Lista de materiais
+
+| Item | Anúncio no AliExpress | Observações |
+| --- | --- | --- |
+| Placa | "1-10PCS/Placa de Desenvolvimento Supermini ESP32-S3 WiFi Bluetooth 5.0 Tamanho Ultra Pequeno ESP32 S3 S3FH4R2 Para Arduino Para Micropython" ([buscar no AliExpress](https://pt.aliexpress.com/w/wholesale-supermini-esp32-s3-s3fh4r2.html)) | Chip **ESP32-S3FH4R2**: 4 MB de flash e 2 MB de PSRAM (a PSRAM não é usada por este código). Wi-Fi 2,4 GHz e USB-C nativo. Opção **"No Soldered"**: os pinos vêm soltos, para soldar. |
+| Tela | "1.14 polegadas 135x240 Full Color TFT HD IPS Tela LCD Módulo de exibição LED 135*240 ST7789 Drive 3.3V Interface SPI 8 13 pinos" ([buscar no AliExpress](https://pt.aliexpress.com/w/wholesale-1.14-ips-st7789-135x240-8-pinos.html)) | Opção **"LCD Module"**, com 8 pinos: GND, VCC, SCL, SDA, RES, DC, CS e BLK. Controlador **ST7789V**, alimentação 3,3 V, interface SPI. |
+| Bateria (opcional) | LiPo 1S de 500 mAh, tamanho 502535 | Detalhes em [Bateria](#bateria). |
+| Chave (opcional) | Chave deslizante SPDT, ex.: SS12D00 | No fio positivo da bateria, para desligar o relógio. |
+| Fios | Jumpers curtos ou fios finos soldados | O SPI roda a 40 MHz; quanto mais curtos os fios, melhor. |
+
+Os links levam a uma busca no AliExpress com os termos de cada anúncio, não a um vendedor específico. Antes de comprar, confira o chip (S3FH4R2) e a opção da tela (8 pinos, "LCD Module").
+
+### Bateria
+
+| Característica | Especificação |
 | --- | --- |
-| Microcontrolador | ESP32-S3 Supermini (Wi-Fi 2,4 GHz, USB-C nativo) |
-| Tela | IPS 1,14" 135 × 240, controlador ST7789, interface SPI |
-| Bateria (opcional) | LiPo 3,7 V 500 mAh, ligada aos pads B+/B− do verso da placa |
-| Chave (opcional) | Chave deslizante SPDT (ex.: SS12D00) no fio positivo da bateria |
-| Fios | Jumpers curtos ou fios finos soldados (o SPI roda a 40 MHz) |
+| Química | LiPo de 1 célula (1S) |
+| Tensão | 3,7 V nominal, 4,2 V carregada |
+| Proteção | Circuito de proteção (PCM) embutido, obrigatório |
+| Capacidade | 500 mAh |
+| Tamanho | 502535 (5 × 25 × 35 mm) |
+| Alternativa | 603450, 1000 mAh (6 × 34 × 50 mm), se couber na caixa |
+| Autonomia estimada | 4 a 6 h com Wi-Fi e tela acesos (consumo estimado de 80 a 120 mA, ainda não medido) |
+
+Para uso contínuo na mesa, alimente pelo USB-C; a bateria serve para levar o relógio de um lugar a outro.
+
+**Cuidados**
+- **Pads e carregador:** confira se a sua Super Mini tem os pads **B+/B−** e o circuito de carga no verso. Nem todas as versões têm; sem carregador na placa, a bateria não carrega pelo USB-C e precisa de um módulo carregador próprio para LiPo 1S, com proteção.
+- **Tensão:** nunca use baterias em série nem nada acima de 4,2 V. Não ligue a bateria nos pinos 3V3 ou 5V.
+- **Polaridade:** se a bateria vier com conector, confira o vermelho (+) e o preto (−) antes de soldar, porque a ordem varia entre fabricantes.
+- **Proteção física:** isole os pads e os fios, e não deixe a bateria apertada, furada ou estufada dentro da caixa.
 
 ## Ligação
 
