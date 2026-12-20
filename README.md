@@ -267,7 +267,8 @@ Se mudar o tamanho, ajuste `CARD_W`, `CARD_H`, `HALF_H` e `DIGIT_LINE_H` (altura
 
 - A interface (cartões, animação, barra, textos e fontes) foi compilada sem avisos e executada no PC contra o código-fonte da **LVGL 8.3.11**, com a tela, o Wi-Fi e o relógio simulados. As imagens e a animação deste README saíram dessa simulação, com o mesmo `flip-clock.ino`.
 - Os campos de configuração usados em `LGFX_ST7789.hpp` foram conferidos no código-fonte da LovyanGFX 1.3.1.
-- A compilação completa para o ESP32-S3 (core esp32 + LovyanGFX) e o teste no hardware ainda precisam ser feitos no Arduino IDE.
+- A compilação completa para o ESP32-S3 foi feita com o `arduino-cli`, usando as opções de placa deste README: core **esp32 4.0.0**, **LVGL 8.3.11** e **LovyanGFX 1.3.1**. O programa ocupa 1.137.115 bytes de flash (36%) e 114.300 bytes de RAM em variáveis globais (34%). Não houve avisos nos arquivos do projeto.
+- O teste no hardware (gravação e funcionamento na placa) ainda precisa ser feito.
 
 ## Créditos e licença
 

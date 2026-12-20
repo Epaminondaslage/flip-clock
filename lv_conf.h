@@ -37,7 +37,9 @@
 /*============================================================================
  * CORES
  *==========================================================================*/
-#define LV_COLOR_DEPTH          16   /* RGB565, formato nativo do ST7789          */
+/* RGB565, formato nativo do ST7789. Não ponha comentário na linha do define:
+ * a LVGL cola este valor em outros nomes e o build do Arduino falha. */
+#define LV_COLOR_DEPTH          16
 #define LV_COLOR_16_SWAP        0    /* A LovyanGFX faz a troca de bytes no envio */
 #define LV_COLOR_SCREEN_TRANSP  0    /* Sem transparência de tela                 */
 #define LV_COLOR_MIX_ROUND_OFS  0
